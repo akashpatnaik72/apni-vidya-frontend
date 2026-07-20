@@ -16,7 +16,7 @@ export const Breadcrumbs = () => {
   };
 
   return (
-    <nav className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-4">
+    <nav className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6 sm:mb-8">
       <Link
         to={getHomeLink()}
         className="flex items-center gap-1 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"

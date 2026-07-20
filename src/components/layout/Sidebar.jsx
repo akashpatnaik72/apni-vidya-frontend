@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard,
   Users,
@@ -27,7 +27,8 @@ import {
   Upload,
   FileCheck,
   Sparkles,
-  MessageSquare
+  MessageSquare,
+  X
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 
@@ -105,44 +106,54 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
 
   return (
     <>
-      {/* Mobile Overlay */}
-      {isMobileOpen && (
-        <div
-          onClick={() => setIsMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-md lg:hidden"
-        />
-      )}
+      {/* Mobile Drawer Overlay with Smooth Fade Animation */}
+      <AnimatePresence>
+        {isMobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsMobileOpen(false)}
+            className="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-md lg:hidden"
+          />
+        )}
+      </AnimatePresence>
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-40 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 transition-all duration-300 ${
+        className={`fixed top-0 bottom-0 left-0 z-40 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 transition-transform duration-300 ease-out ${
           isCollapsed ? 'w-20' : 'w-64'
         } ${
-          isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+          isMobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between h-16 px-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between h-14 sm:h-16 px-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-primary to-indigo-600 text-white font-black text-xl shadow-md shadow-primary/25 shrink-0">
-              <School className="w-5 h-5 text-white" />
+            <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-primary to-indigo-600 text-white font-black text-xl shadow-md shadow-primary/25 shrink-0">
+              <School className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
             {!isCollapsed && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex flex-col truncate"
-              >
-                <span className="font-extrabold text-base tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+              <div className="flex flex-col truncate">
+                <span className="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
                   Apni Vidya <span className="text-[10px] font-extrabold text-primary px-1.5 py-0.5 rounded-md bg-primary/10 border border-primary/20">2.0</span>
                 </span>
-                <span className="text-[10px] text-slate-400 font-extrabold truncate uppercase tracking-wider">
+                <span className="text-[9px] sm:text-[10px] text-slate-400 font-extrabold truncate uppercase tracking-wider">
                   ERP Platform
                 </span>
-              </motion.div>
+              </div>
             )}
           </div>
 
+          {/* Mobile close button */}
+          <button
+            onClick={() => setIsMobileOpen(false)}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 lg:hidden"
+            aria-label="Close Navigation Drawer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          {/* Desktop collapse toggle */}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
             className="hidden lg:flex items-center justify-center w-7 h-7 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
@@ -153,10 +164,10 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
 
         {/* Role Quick Switcher Badge */}
         {!isCollapsed && (
-          <div className="px-4 py-3 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800/80">
+          <div className="px-4 py-2.5 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800/80 shrink-0">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Active Portal</span>
-              <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 capitalize">
+              <span className="text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 capitalize">
                 {currentRole}
               </span>
             </div>
@@ -164,7 +175,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
         )}
 
         {/* Navigation Links */}
-        <div className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <div className="flex-1 px-3 py-3 space-y-1 overflow-y-auto">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
@@ -199,7 +210,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
         </div>
 
         {/* User Sign Out */}
-        <div className="p-3 border-t border-slate-100 dark:border-slate-800">
+        <div className="p-3 border-t border-slate-100 dark:border-slate-800 shrink-0">
           <button
             onClick={() => navigate('/')}
             className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors ${

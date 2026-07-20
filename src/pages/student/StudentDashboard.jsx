@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Users,
@@ -14,7 +15,10 @@ import {
   Star,
   Target,
   Trophy,
-  HelpCircle
+  HelpCircle,
+  Play,
+  CreditCard,
+  Zap
 } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
 import { Card, CardHeader, CardTitle } from '../../components/ui/Card';
@@ -24,6 +28,7 @@ import { Button } from '../../components/ui/Button';
 import { Modal } from '../../components/ui/Modal';
 
 export const StudentDashboard = () => {
+  const navigate = useNavigate();
   const [selectedDownload, setSelectedDownload] = useState(null);
   const [isDoubtModalOpen, setIsDoubtModalOpen] = useState(false);
 
@@ -40,42 +45,75 @@ export const StudentDashboard = () => {
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 p-6 sm:p-8 text-white shadow-xl"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 p-5 sm:p-8 text-white shadow-xl"
       >
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full md:w-auto">
             <img
               src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150"
               alt="Aarav Sharma"
-              className="w-20 h-20 rounded-2xl object-cover ring-4 ring-white/20 shadow-md"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover ring-4 ring-white/20 shadow-md shrink-0"
             />
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-white/20 text-white">
+            <div className="w-full">
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white">
                   JEE Main & Advanced 2026
                 </span>
                 <span className="text-xs text-blue-100 font-medium">Roll: 2026-JEE-01</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+              <h1 className="text-xl sm:text-3xl font-black tracking-tight leading-snug">
                 Welcome, Aarav Sharma 🎓
               </h1>
-              <p className="text-xs sm:text-sm text-blue-100 font-semibold mt-1">
+              <p className="text-xs sm:text-sm text-blue-100 font-semibold mt-1 leading-relaxed">
                 JEE Super 30 (Batch A) • <strong className="text-amber-300">Institute Batch Rank #1</strong>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20" icon={HelpCircle} onClick={() => setIsDoubtModalOpen(true)}>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto pt-3 md:pt-0 border-t md:border-t-0 border-white/15">
+            <Button variant="outline" className="w-full sm:w-auto bg-white/10 border-white/20 text-white hover:bg-white/20 justify-center" icon={HelpCircle} onClick={() => setIsDoubtModalOpen(true)}>
               Book Doubt Session
             </Button>
-            <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-center">
+            <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-center">
               <span className="text-[10px] uppercase font-bold text-blue-200 block">Overall Percentile</span>
-              <span className="text-2xl font-black text-amber-300">99.84 %ile</span>
+              <span className="text-xl sm:text-2xl font-black text-amber-300">99.84 %ile</span>
             </div>
           </div>
         </div>
       </motion.div>
+
+      {/* Quick Actions Card */}
+      <Card topAccent className="p-4 sm:p-5">
+        <CardHeader>
+          <CardTitle icon={Zap} subtitle="Fast access shortcuts for key student actions">
+            Quick Actions
+          </CardTitle>
+        </CardHeader>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
+          {[
+            { label: 'Live Class', icon: Play, path: '/student/courses', color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400' },
+            { label: 'Homework', icon: BookOpen, path: '/student/materials', color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' },
+            { label: 'Certificates', icon: Award, path: '/student/portfolio', color: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' },
+            { label: 'Pay Fees', icon: CreditCard, path: '/student/fees', color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400' },
+          ].map((act, i) => {
+            const Icon = act.icon;
+            return (
+              <button
+                key={i}
+                onClick={() => navigate(act.path)}
+                className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-all group min-h-[88px]"
+              >
+                <div className={`p-3 rounded-2xl ${act.color} group-hover:scale-110 transition-transform`}>
+                  <Icon className="w-5 h-5" />
+                </div>
+                <span className="text-xs font-extrabold text-slate-900 dark:text-white mt-2 text-center leading-tight">
+                  {act.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </Card>
 
       {/* Top Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -156,7 +194,7 @@ export const StudentDashboard = () => {
                   <Badge variant="primary" size="sm">{t.days}</Badge>
                   <span className="text-[10px] text-slate-400 font-semibold">{t.mode}</span>
                 </div>
-                <h4 className="text-xs font-extrabold text-slate-900 dark:text-white mt-1.5">{t.title}</h4>
+                <h4 className="text-xs font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug">{t.title}</h4>
                 <p className="text-[11px] text-slate-500 font-medium mt-0.5">{t.date}</p>
               </div>
             ))}
@@ -178,15 +216,15 @@ export const StudentDashboard = () => {
               { title: 'Calculus Integration PYQ 10-Year Master.pdf', size: '4.8 MB', date: '15 Jul 2026' },
               { title: 'Organic Reaction Mechanism Quick Sheet.pdf', size: '1.9 MB', date: '10 Jul 2026' },
             ].map((doc, idx) => (
-              <div key={idx} className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+              <div key={idx} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 gap-3">
                 <div className="flex items-center gap-3">
-                  <FileText className="w-5 h-5 text-primary" />
+                  <FileText className="w-5 h-5 text-primary shrink-0" />
                   <div>
-                    <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">{doc.title}</h4>
+                    <h4 className="text-xs font-extrabold text-slate-900 dark:text-white leading-snug">{doc.title}</h4>
                     <span className="text-[10px] text-slate-400 font-medium">{doc.size} • Uploaded {doc.date}</span>
                   </div>
                 </div>
-                <Button variant="ghost" size="sm" icon={Download} onClick={() => setSelectedDownload(doc)}>
+                <Button variant="ghost" size="sm" icon={Download} className="w-full sm:w-auto justify-center" onClick={() => setSelectedDownload(doc)}>
                   Download
                 </Button>
               </div>
@@ -211,8 +249,8 @@ export const StudentDashboard = () => {
                 <div className={`w-8 h-8 rounded-xl bg-gradient-to-tr ${ach.color} text-white flex items-center justify-center mb-2 shadow-md`}>
                   <Star className="w-4 h-4 fill-current" />
                 </div>
-                <h4 className="font-extrabold text-slate-900 dark:text-white">{ach.title}</h4>
-                <p className="text-[10px] text-slate-400 font-medium mt-0.5">{ach.desc}</p>
+                <h4 className="font-extrabold text-slate-900 dark:text-white leading-snug">{ach.title}</h4>
+                <p className="text-[10px] text-slate-400 font-medium mt-0.5 leading-relaxed">{ach.desc}</p>
               </div>
             ))}
           </div>
@@ -228,7 +266,7 @@ export const StudentDashboard = () => {
           subtitle={selectedDownload.title}
         >
           <div className="space-y-4 text-xs">
-            <p className="text-slate-600 dark:text-slate-300 font-medium">
+            <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
               You are downloading <strong>{selectedDownload.title}</strong> ({selectedDownload.size}).
             </p>
             <div className="pt-2 flex justify-end gap-3">

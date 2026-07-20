@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   GraduationCap,
@@ -15,7 +16,11 @@ import {
   Send,
   FileText,
   BarChart3,
-  TrendingUp
+  TrendingUp,
+  Zap,
+  CalendarCheck,
+  Play,
+  UserCheck
 } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { Card, CardHeader, CardTitle } from '../../components/ui/Card';
@@ -27,6 +32,7 @@ import { CustomChartTooltip } from '../../components/common/CustomChartTooltip';
 import { batchComparisonData, homeworkCompletionTrend } from '../../data/mockData';
 
 export const TeacherDashboard = () => {
+  const navigate = useNavigate();
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [isNewHwModalOpen, setIsNewHwModalOpen] = useState(false);
@@ -56,29 +62,30 @@ export const TeacherDashboard = () => {
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-purple-700 to-slate-900 p-6 sm:p-8 text-white shadow-xl"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-purple-700 to-slate-900 p-5 sm:p-8 text-white shadow-xl"
       >
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
+          <div className="w-full md:w-auto">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-indigo-200">
+              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-indigo-200">
                 Faculty Portal
               </span>
               <span className="text-xs text-white/80 font-medium">| Dr. R. K. Handa</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
+            <h1 className="text-xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-snug">
               Welcome Back, Dr. Handa 👨‍🏫
             </h1>
-            <p className="mt-1 text-sm text-indigo-100 font-medium max-w-xl">
+            <p className="mt-1 text-xs sm:text-sm text-indigo-100 font-medium max-w-xl leading-relaxed">
               You have 3 lectures scheduled today across JEE Super 30 and JEE Velocity.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0 w-full md:w-auto pt-3 md:pt-0 border-t md:border-t-0 border-white/15">
             <Button
               variant="gradient"
               size="sm"
               icon={Sparkles}
+              className="w-full sm:w-auto justify-center"
               onClick={() => setIsAiModalOpen(true)}
             >
               AI Test Generator
@@ -86,6 +93,39 @@ export const TeacherDashboard = () => {
           </div>
         </div>
       </motion.div>
+
+      {/* Quick Actions Card */}
+      <Card topAccent className="p-4 sm:p-5">
+        <CardHeader>
+          <CardTitle icon={Zap} subtitle="Fast access shortcuts for faculty actions">
+            Quick Actions
+          </CardTitle>
+        </CardHeader>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
+          {[
+            { label: 'Attendance', icon: CalendarCheck, path: '/teacher/attendance', color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' },
+            { label: 'Live Class', icon: Play, path: '/teacher/planner', color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400' },
+            { label: 'AI Test Generator', icon: BrainCircuit, path: '/teacher/tests', color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400' },
+            { label: 'Planner & Leave', icon: Calendar, path: '/teacher/planner', color: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' },
+          ].map((act, i) => {
+            const Icon = act.icon;
+            return (
+              <button
+                key={i}
+                onClick={() => navigate(act.path)}
+                className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-all group min-h-[88px]"
+              >
+                <div className={`p-3 rounded-2xl ${act.color} group-hover:scale-110 transition-transform`}>
+                  <Icon className="w-5 h-5" />
+                </div>
+                <span className="text-xs font-extrabold text-slate-900 dark:text-white mt-2 text-center leading-tight">
+                  {act.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </Card>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -186,7 +226,7 @@ export const TeacherDashboard = () => {
               { time: '11:00 AM - 01:00 PM', topic: 'Electrostatics & Gauss Law Problem Shortcuts', batch: 'JEE Velocity', room: 'Class 302', status: 'Live Now' },
               { time: '03:00 PM - 05:00 PM', topic: 'Doubt Resolution Session (Advanced Level)', batch: 'All JEE Batches', room: 'Doubt Counter #1', status: 'Upcoming' },
             ].map((cls, idx) => (
-              <div key={idx} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
+              <div key={idx} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-xs font-extrabold text-primary">{cls.time}</span>
@@ -194,10 +234,10 @@ export const TeacherDashboard = () => {
                       {cls.status}
                     </Badge>
                   </div>
-                  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">{cls.topic}</h4>
+                  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">{cls.topic}</h4>
                   <p className="text-xs text-slate-400 mt-0.5 font-medium">{cls.batch} • Room {cls.room}</p>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => setSelectedLectureForAttendance(cls)}>
+                <Button variant="outline" size="sm" className="w-full sm:w-auto justify-center" onClick={() => setSelectedLectureForAttendance(cls)}>
                   Mark Register
                 </Button>
               </div>
@@ -211,17 +251,17 @@ export const TeacherDashboard = () => {
             <div className="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
               <BrainCircuit className="w-4 h-4 text-cyan-400" /> AI Assistant Suite
             </div>
-            <h3 className="text-xl font-black text-white">Generate Instant OMR Test Paper</h3>
+            <h3 className="text-xl font-black text-white leading-snug">Generate Instant OMR Test Paper</h3>
             <p className="text-xs text-indigo-200 mt-2 leading-relaxed font-medium">
               Auto-generate 30 questions aligned to NTA JEE Main/Advanced weightage matrix with complete answer keys.
             </p>
           </div>
 
           <div className="mt-6 space-y-2">
-            <Button variant="gradient" className="w-full" icon={Sparkles} onClick={() => setIsAiModalOpen(true)}>
+            <Button variant="gradient" className="w-full justify-center" icon={Sparkles} onClick={() => setIsAiModalOpen(true)}>
               Generate Mock Paper with AI
             </Button>
-            <Button variant="outline" className="w-full border-indigo-700 text-indigo-200 hover:bg-indigo-800/60" icon={Upload} onClick={() => setIsUploadModalOpen(true)}>
+            <Button variant="outline" className="w-full border-indigo-700 text-indigo-200 hover:bg-indigo-800/60 justify-center" icon={Upload} onClick={() => setIsUploadModalOpen(true)}>
               Upload Study Material PDF
             </Button>
           </div>
@@ -240,7 +280,7 @@ export const TeacherDashboard = () => {
             <h4 className="font-extrabold text-sm flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400" /> AI Paper Engine Active
             </h4>
-            <p className="text-indigo-200">Generated 30 Questions (15 Single Choice, 5 Multi-Correct, 10 Integer Numerical) for Physics Mechanics.</p>
+            <p className="text-indigo-200 leading-relaxed">Generated 30 Questions (15 Single Choice, 5 Multi-Correct, 10 Integer Numerical) for Physics Mechanics.</p>
           </div>
 
           <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3">

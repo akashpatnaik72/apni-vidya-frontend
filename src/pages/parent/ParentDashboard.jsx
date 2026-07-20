@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   UserCheck,
@@ -12,7 +13,10 @@ import {
   CheckCircle2,
   HelpCircle,
   LineChart as LineIcon,
-  BarChart3
+  BarChart3,
+  Zap,
+  Calendar,
+  Trophy
 } from 'lucide-react';
 import { ResponsiveContainer, LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { Card, CardHeader, CardTitle } from '../../components/ui/Card';
@@ -24,6 +28,7 @@ import { CustomChartTooltip } from '../../components/common/CustomChartTooltip';
 import { childRankHistoryData, attendanceTrendData } from '../../data/mockData';
 
 export const ParentDashboard = () => {
+  const navigate = useNavigate();
   const [isPtmModalOpen, setIsPtmModalOpen] = useState(false);
   const [isFeePayModalOpen, setIsFeePayModalOpen] = useState(false);
 
@@ -66,6 +71,39 @@ export const ParentDashboard = () => {
           </div>
         </div>
       </motion.div>
+
+      {/* Quick Actions Card */}
+      <Card topAccent className="p-4 sm:p-5">
+        <CardHeader>
+          <CardTitle icon={Zap} subtitle="Fast access shortcuts for parent actions">
+            Quick Actions
+          </CardTitle>
+        </CardHeader>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
+          {[
+            { label: 'Pay Fees', icon: CreditCard, path: '/parent/fees', color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400' },
+            { label: 'Book PTM', icon: MessageSquare, path: '/parent/messages', color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400' },
+            { label: 'Attendance', icon: CalendarCheck, path: '/parent/attendance', color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' },
+            { label: 'Child Ranking', icon: Trophy, path: '/parent/child', color: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' },
+          ].map((act, i) => {
+            const Icon = act.icon;
+            return (
+              <button
+                key={i}
+                onClick={() => navigate(act.path)}
+                className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-all group"
+              >
+                <div className={`p-3 rounded-2xl ${act.color} group-hover:scale-110 transition-transform`}>
+                  <Icon className="w-5 h-5" />
+                </div>
+                <span className="text-xs font-extrabold text-slate-900 dark:text-white mt-2 text-center">
+                  {act.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </Card>
 
       {/* Top Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

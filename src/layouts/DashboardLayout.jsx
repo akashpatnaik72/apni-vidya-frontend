@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sidebar } from '../components/layout/Sidebar';
 import { Navbar } from '../components/layout/Navbar';
+import { MobileBottomNav } from '../components/layout/MobileBottomNav';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { useData } from '../context/DataContext';
 
@@ -27,7 +28,7 @@ export const DashboardLayout = () => {
 
   return (
     <div className="min-h-screen bg-surface-light dark:bg-surface-darkBg text-slate-900 dark:text-slate-100 flex transition-colors duration-200 bg-grid-pattern overflow-x-hidden">
-      {/* Sidebar */}
+      {/* Sidebar for Desktop */}
       <Sidebar
         isCollapsed={isCollapsed}
         setIsCollapsed={setIsCollapsed}
@@ -45,7 +46,7 @@ export const DashboardLayout = () => {
         <Navbar setIsMobileOpen={setIsMobileOpen} />
 
         {/* Page Content with Framer Motion Route Transitions */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6 overflow-x-hidden">
+        <main className="flex-1 p-5 sm:p-7 lg:p-8 max-w-7xl w-full mx-auto space-y-6 sm:space-y-8 overflow-x-hidden pb-24 lg:pb-8">
           <Breadcrumbs />
 
           <AnimatePresence mode="wait">
@@ -61,6 +62,9 @@ export const DashboardLayout = () => {
           </AnimatePresence>
         </main>
       </div>
+
+      {/* Mobile Fixed Bottom App Navigation (Visible on mobile viewports < 1024px) */}
+      <MobileBottomNav />
     </div>
   );
 };

@@ -106,7 +106,7 @@ export const StudentsPage = () => {
       accessor: 'parentName',
       sortable: false,
       render: (st) => (
-        <div className="text-xs">
+        <div className="text-xs leading-tight">
           <span className="font-bold text-slate-800 dark:text-slate-200 block">{st.parentName || 'N/A'}</span>
           <span className="text-[10px] text-slate-400 font-mono">{st.parentPhone}</span>
         </div>

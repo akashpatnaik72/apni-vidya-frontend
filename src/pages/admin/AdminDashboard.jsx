@@ -69,37 +69,37 @@ export const AdminDashboard = () => {
   };
 
   return (
-    <div className="space-y-8 lg:space-y-10">
+    <div className="space-y-6 sm:space-y-8">
       {/* Top Welcome Hero Banner */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 p-6 sm:p-10 text-white shadow-stripe border border-white/10"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 p-5 sm:p-8 text-white shadow-stripe border border-white/10"
       >
         <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-15 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white via-blue-400 to-transparent pointer-events-none" />
 
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-blue-200">
+          <div className="w-full lg:w-auto">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-blue-200">
                 Academic Session 2026-27
               </span>
               <span className="text-xs text-white/80 font-semibold">| {institute.name}</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
+            <h1 className="text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-snug">
               Good Morning, Dr. Bansal 👋
             </h1>
-            <p className="mt-2 text-xs sm:text-sm text-blue-100/90 font-medium max-w-xl leading-relaxed">
+            <p className="mt-1.5 text-xs sm:text-sm text-blue-100/90 font-medium max-w-xl leading-relaxed">
               Here is your real-time institutional dashboard spanning 12 active batches, 1,485 rankers, and automated fee gateways.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-white/15">
             <Button
               onClick={handleSimulateReload}
               variant="outline"
               size="sm"
-              className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20 justify-center"
               icon={RefreshCw}
             >
               Sync Data
@@ -108,6 +108,7 @@ export const AdminDashboard = () => {
               onClick={() => navigate('/admin/students')}
               variant="gradient"
               size="sm"
+              className="justify-center"
               icon={UserPlus}
             >
               Add Student
@@ -116,7 +117,7 @@ export const AdminDashboard = () => {
               onClick={() => navigate('/admin/fees')}
               variant="outline"
               size="sm"
-              className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20 justify-center"
               icon={CreditCard}
             >
               Collect Fee
@@ -141,9 +142,9 @@ export const AdminDashboard = () => {
               whileHover={{ y: -2, scale: 1.01 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => navigate(item.route)}
-              className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-linear hover:shadow-linear-hover transition-all flex items-center gap-3 text-left group"
+              className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-linear hover:shadow-linear-hover transition-all flex items-center gap-3 text-left group min-h-[64px]"
             >
-              <div className={`p-2.5 rounded-xl border border-transparent ${item.color} group-hover:scale-110 transition-transform`}>
+              <div className={`p-2.5 rounded-xl border border-transparent ${item.color} group-hover:scale-110 transition-transform shrink-0`}>
                 <Icon className="w-4 h-4" />
               </div>
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">{item.label}</span>
@@ -222,7 +223,7 @@ export const AdminDashboard = () => {
 
       {/* Main Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Monthly Revenue BarChart with Recharts animation */}
+        {/* Monthly Revenue BarChart */}
         <Card topAccent className="lg:col-span-2">
           <CardHeader>
             <CardTitle icon={TrendingUp} subtitle="Revenue vs Expense trajectory in Lakhs (₹)">
@@ -244,64 +245,39 @@ export const AdminDashboard = () => {
           </div>
         </Card>
 
-        {/* Student Growth AreaChart with Recharts animation */}
+        {/* Student Growth AreaChart */}
         <Card topAccent>
           <CardHeader>
             <CardTitle icon={Users} subtitle="Cumulative total student count">
-              Student Growth Trend
+              Student Growth Curve
             </CardTitle>
+            <Badge variant="primary">+240 This Month</Badge>
           </CardHeader>
           <div className="h-72 w-full mt-2">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={studentGrowthData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
-                  <linearGradient id="growthGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.5} />
+                  <linearGradient id="growthGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.4} />
                     <stop offset="95%" stopColor="#4F46E5" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.3} />
-                <XAxis dataKey="month" tick={{ fontSize: 12 }} stroke="#94A3B8" />
-                <YAxis tick={{ fontSize: 12 }} stroke="#94A3B8" />
-                <Tooltip content={<CustomChartTooltip unit="Students" />} />
-                <Area type="monotone" dataKey="total" stroke="#4F46E5" strokeWidth={3} fillOpacity={1} fill="url(#growthGradient)" isAnimationActive animationDuration={1500} />
+                <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#94A3B8" />
+                <YAxis domain={[800, 1600]} stroke="#94A3B8" tick={{ fontSize: 11 }} />
+                <Tooltip content={<CustomChartTooltip />} />
+                <Area type="monotone" dataKey="students" stroke="#4F46E5" strokeWidth={3} fillOpacity={1} fill="url(#growthGrad)" isAnimationActive animationDuration={1500} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </Card>
       </div>
 
-      {/* Row 2: Subject Performance LineChart with Recharts animation */}
-      <Card topAccent>
-        <CardHeader>
-          <CardTitle icon={LineIcon} subtitle="Subject-wise average score progression across monthly mocks">
-            Subject Average Score Trends (Physics, Chemistry, Maths, Biology)
-          </CardTitle>
-          <Badge variant="primary">2026 Batch Benchmark</Badge>
-        </CardHeader>
-        <div className="h-72 w-full mt-2">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={subjectPerformanceTrend} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.3} />
-              <XAxis dataKey="month" tick={{ fontSize: 12 }} stroke="#94A3B8" />
-              <YAxis domain={[60, 100]} tick={{ fontSize: 12 }} stroke="#94A3B8" />
-              <Tooltip content={<CustomChartTooltip unit="%" />} />
-              <Legend verticalAlign="top" height={36} />
-              <Line type="monotone" dataKey="Physics" stroke="#2563EB" strokeWidth={3} dot={{ r: 4 }} isAnimationActive animationDuration={1500} />
-              <Line type="monotone" dataKey="Chemistry" stroke="#10B981" strokeWidth={3} dot={{ r: 4 }} isAnimationActive animationDuration={1500} />
-              <Line type="monotone" dataKey="Maths" stroke="#F59E0B" strokeWidth={3} dot={{ r: 4 }} isAnimationActive animationDuration={1500} />
-              <Line type="monotone" dataKey="Biology" stroke="#8B5CF6" strokeWidth={3} dot={{ r: 4 }} isAnimationActive animationDuration={1500} />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      </Card>
-
-      {/* Grid Section: Top Batches, Latest Admissions & Tasks */}
+      {/* Row 3: Active Batches, Latest Admissions, Tasks & Activity Feed */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card topAccent>
           <CardHeader>
-            <CardTitle icon={Layers} subtitle="Enrollment ratio vs seat capacity">
-              Top Batches Capacity
+            <CardTitle icon={Layers} subtitle="Current strength & capacity utilization">
+              Active Batches Overview
             </CardTitle>
             <Button variant="ghost" size="sm" onClick={() => navigate('/admin/batches')}>
               View All
@@ -310,17 +286,17 @@ export const AdminDashboard = () => {
           <div className="space-y-4">
             {batches.map((b) => (
               <div key={b.id} className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/80">
-                <div className="flex items-center justify-between text-xs font-extrabold mb-1.5">
-                  <span className="text-slate-900 dark:text-white truncate">{b.name}</span>
-                  <span className="text-primary font-mono">{b.enrolled}/{b.capacity} Seats</span>
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-extrabold text-slate-900 dark:text-white leading-snug">{b.name}</h4>
+                  <span className="text-[11px] font-bold text-primary">{b.enrolled}/{b.capacity}</span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 my-2.5 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-primary to-indigo-600 transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-500"
                     style={{ width: `${(b.enrolled / b.capacity) * 100}%` }}
                   />
                 </div>
-                <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 font-medium">
                   <span>Faculty: {b.teacher}</span>
                   <Badge variant="primary" size="sm">{b.room}</Badge>
                 </div>
@@ -342,7 +318,7 @@ export const AdminDashboard = () => {
             {admissions.map((adm) => (
               <div key={adm.id} className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/80">
                 <div>
-                  <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">{adm.studentName}</h4>
+                  <h4 className="text-xs font-extrabold text-slate-900 dark:text-white leading-snug">{adm.studentName}</h4>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{adm.courseApplied}</p>
                   <span className="text-[10px] font-bold text-slate-400">Score: {adm.admissionTestScore}</span>
                 </div>
@@ -381,7 +357,7 @@ export const AdminDashboard = () => {
                   onChange={() => {}}
                   className="w-4 h-4 rounded text-primary focus:ring-primary mt-0.5"
                 />
-                <span className="text-slate-800 dark:text-slate-200 font-semibold leading-snug">{task.text}</span>
+                <span className="text-slate-800 dark:text-slate-200 font-semibold leading-relaxed">{task.text}</span>
               </label>
             ))}
           </div>
@@ -393,7 +369,7 @@ export const AdminDashboard = () => {
                 <div key={act.id} className="flex items-start gap-2.5 text-xs">
                   <div className="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0" />
                   <div>
-                    <p className="text-slate-700 dark:text-slate-300 font-medium">{act.text}</p>
+                    <p className="text-slate-700 dark:text-slate-300 font-medium leading-relaxed">{act.text}</p>
                     <span className="text-[10px] text-slate-400">{act.time}</span>
                   </div>
                 </div>

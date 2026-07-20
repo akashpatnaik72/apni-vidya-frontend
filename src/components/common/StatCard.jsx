@@ -20,7 +20,7 @@ export const StatCard = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.04 }}
     >
-      <Card hoverEffect glass topAccent className="relative overflow-hidden group">
+      <Card hoverEffect glass topAccent padding="p-5" className="relative overflow-hidden group">
         {/* Glow accent element */}
         <div className="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary/10 dark:bg-primary/20 blur-xl group-hover:scale-150 transition-transform duration-500 pointer-events-none" />
 
@@ -35,12 +35,12 @@ export const StatCard = ({
           )}
         </div>
 
-        <div className="mt-3.5">
+        <div className="mt-3">
           <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             <AnimatedCounter value={value} />
           </div>
 
-          <div className="mt-2.5 flex items-center gap-2">
+          <div className="mt-3 flex items-center gap-2">
             {trend && (
               <span
                 className={`inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
@@ -54,7 +54,7 @@ export const StatCard = ({
               </span>
             )}
             {subtitle && (
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium truncate leading-relaxed">
                 {subtitle}
               </span>
             )}

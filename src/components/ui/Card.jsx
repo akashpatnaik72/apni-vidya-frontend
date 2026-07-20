@@ -6,7 +6,7 @@ export const Card = ({
   className = '',
   hoverEffect = true,
   glass = false,
-  padding = 'p-6 sm:p-7',
+  padding = 'p-5 sm:p-6',
   topAccent = true,
   ...props
 }) => {
@@ -28,7 +28,7 @@ export const Card = ({
 };
 
 export const CardHeader = ({ children, className = '' }) => (
-  <div className={`flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800/80 mb-5 ${className}`}>
+  <div className={`flex flex-wrap items-center justify-between gap-3 pb-3.5 sm:pb-4 border-b border-slate-100 dark:border-slate-800/80 mb-5 sm:mb-6 ${className}`}>
     {children}
   </div>
 );
@@ -42,7 +42,7 @@ export const CardTitle = ({ children, className = '', icon: Icon, subtitle }) =>
       </h3>
     </div>
     {subtitle && (
-      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">{subtitle}</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 font-medium leading-relaxed">{subtitle}</p>
     )}
   </div>
 );
